@@ -62,13 +62,13 @@ after_state = {
 
 log_action(
     db=db,
-    organization_id=credit.sales_day.organization_id,
-    user_id=approver_id,
+    organization_id=credit.organization_id,
+    user_id=manager_id,
     action="CREDIT_CLEARED",
     entity_type="Credit",
     entity_id=credit.id,
-    before_state=before,
-    after_state=after,
+    before_state=before_state,
+    after_state=after_state,
 )
 
     if not credit or credit.is_cleared:
